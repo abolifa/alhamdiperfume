@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Mail, Menu, X } from "lucide-react";
-import { FaFacebookF } from "react-icons/fa";
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
@@ -76,19 +75,7 @@ const Navbar = () => {
 
         <div className="flex items-center gap-4 md:gap-6">
           <a
-            href="https://www.facebook.com/p/%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D8%B1%D8%A7%D9%82%D9%8A-%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB-%D9%84%D9%84%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA-100068473282100/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`flex items-center justify-center w-9 h-9 rounded-full border transition ${
-              scrolled
-                ? "border-black/20 text-black hover:bg-black/10"
-                : "border-white/30 text-white hover:bg-white/10"
-            }`}
-          >
-            <FaFacebookF className="w-4 h-4" />
-          </a>
-          <a
-            href="mailto:info@alraqialhadeth.com.ly"
+            href="mailto:info@alhamdigroup.com.ly"
             target="_blank"
             rel="noopener noreferrer"
             className={`flex items-center justify-center w-9 h-9 rounded-full border transition ${

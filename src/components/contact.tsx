@@ -2,8 +2,49 @@
 
 import { motion } from "framer-motion";
 import { Phone, Mail, MapPin, Smartphone } from "lucide-react";
+import { useState } from "react";
 
 export default function Contact() {
+  const [form, setForm] = useState({
+    to: "info@alhamdigroup.com.ly",
+    name: "",
+    email: "",
+    message: "",
+  });
+
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    setForm({ ...form, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    const fd = new FormData();
+    fd.append("to", form.to);
+    fd.append("name", form.name);
+    fd.append("email", form.email);
+    fd.append("message", form.message);
+
+    const res = await fetch("https://eratech.com.ly/send-form.php", {
+      method: "POST",
+      body: fd,
+    });
+
+    if (res.ok) {
+      alert("تم إرسال رسالتك بنجاح!");
+      setForm({
+        to: "info@alhamdigroup.com.ly",
+        name: "",
+        email: "",
+        message: "",
+      });
+    } else {
+      alert("حدث خطأ أثناء الإرسال");
+    }
+  };
+
   return (
     <section
       id="contact"
@@ -42,9 +83,7 @@ export default function Contact() {
               الزينة.
             </p>
 
-            {/* INFO ITEMS */}
             <div className="space-y-6">
-              {/* PHONE */}
               <div className="flex items-center gap-4">
                 <div className="p-3 rounded-full bg-white/10 border border-white/20">
                   <Phone className="w-5 h-5 text-[#f9e8b2]" />
@@ -71,20 +110,18 @@ export default function Contact() {
                 </a>
               </div>
 
-              {/* EMAIL */}
               <div className="flex items-center gap-4">
                 <div className="p-3 rounded-full bg-white/10 border border-white/20">
                   <Mail className="w-5 h-5 text-[#f9e8b2]" />
                 </div>
                 <a
-                  href="mailto:info@alhamdiperfume.com"
+                  href="mailto:info@alhamdigroup.com.ly"
                   className="text-gray-300 text-xl hover:text-white transition"
                 >
-                  info@alhamdiperfume.com.ly
+                  info@alhamdigroup.com.ly
                 </a>
               </div>
 
-              {/* LOCATION */}
               <div className="flex items-center gap-4">
                 <div className="p-3 rounded-full bg-white/10 border border-white/20">
                   <MapPin className="w-5 h-5 text-[#f9e8b2]" />
@@ -101,11 +138,16 @@ export default function Contact() {
             viewport={{ once: true }}
             transition={{ duration: 1 }}
             className="space-y-6"
-            onSubmit={(e) => e.preventDefault()}
+            onSubmit={handleSubmit}
           >
+            <input type="hidden" name="to" value={form.to} />
+
             <div>
               <label className="text-gray-300 mb-1 block">الاسم الكامل</label>
               <input
+                name="name"
+                value={form.name}
+                onChange={handleChange}
                 type="text"
                 className="w-full px-4 py-3 rounded-xl bg-black/40 border border-[#d6b873]/20 text-white focus:border-[#d6b873] outline-none transition"
               />
@@ -116,6 +158,9 @@ export default function Contact() {
                 البريد الإلكتروني
               </label>
               <input
+                name="email"
+                value={form.email}
+                onChange={handleChange}
                 type="email"
                 className="w-full px-4 py-3 rounded-xl bg-black/40 border border-[#d6b873]/20 text-white focus:border-[#d6b873] outline-none transition"
               />
@@ -124,6 +169,9 @@ export default function Contact() {
             <div>
               <label className="text-gray-300 mb-1 block">الرسالة</label>
               <textarea
+                name="message"
+                value={form.message}
+                onChange={handleChange}
                 rows={5}
                 className="w-full px-4 py-3 rounded-xl bg-black/40 border border-[#d6b873]/20 text-white focus:border-[#d6b873] outline-none transition"
               ></textarea>
@@ -137,21 +185,6 @@ export default function Contact() {
             </motion.button>
           </motion.form>
         </div>
-
-        {/* MAP (OPTIONAL) */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1 }}
-          className="mt-20 w-full h-[300px] rounded-2xl overflow-hidden border border-white/10"
-        >
-          <iframe
-            src="https://www.google.com/maps?q=Tripoli+Libya&output=embed"
-            className="w-full h-full"
-            loading="lazy"
-          ></iframe>
-        </motion.div>
       </div>
     </section>
   );

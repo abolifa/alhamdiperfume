@@ -101,10 +101,10 @@ export default function Footer() {
               <div className="flex items-center gap-3">
                 <Mail className="w-5 h-5 text-[#f9e8b2]" />
                 <a
-                  href="mailto:info@alhamdiperfume.com.ly"
+                  href="mailto:info@alhamdigroup.com.ly"
                   className="hover:text-white transition"
                 >
-                  info@alhamdiperfume.com.ly
+                  info@alhamdigroup.com.ly
                 </a>
               </div>
 
